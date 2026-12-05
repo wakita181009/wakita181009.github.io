@@ -1,4 +1,4 @@
-import { Button } from "@/components/ui/button";
+import { Toggle } from "@/components/ui/toggle";
 import { useTheme } from "@/hooks/useTheme";
 
 const NAV = [
@@ -7,11 +7,6 @@ const NAV = [
   { href: "#writing", label: "Writing" },
   { href: "#support", label: "Support" },
 ] as const;
-
-function themeLabel(theme: "light" | "dark" | null) {
-  if (theme === null) return "theme";
-  return theme === "dark" ? "☀ light" : "☾ dark";
-}
 
 export function TopBar() {
   const { theme, toggle } = useTheme();
@@ -27,9 +22,11 @@ export function TopBar() {
             {item.label}
           </a>
         ))}
-        <Button variant="pill" size="pill" aria-label="Toggle color theme" onClick={toggle}>
-          {themeLabel(theme)}
-        </Button>
+        {/* The label stays fixed and aria-pressed carries the state: a toggle whose
+            name flips with its state is announced inconsistently by screen readers. */}
+        <Toggle pressed={theme === "dark"} onPressedChange={toggle}>
+          <span aria-hidden="true">☾</span> dark mode
+        </Toggle>
       </nav>
     </header>
   );

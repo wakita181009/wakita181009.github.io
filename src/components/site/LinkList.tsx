@@ -1,3 +1,4 @@
+import { Item, ItemActions, ItemContent, ItemDescription, ItemTitle } from "@/components/ui/item";
 import type { LinkItem } from "@/content/profile";
 
 export function LinkList({ items }: { items: readonly LinkItem[] }) {
@@ -5,13 +6,15 @@ export function LinkList({ items }: { items: readonly LinkItem[] }) {
     <ul className="list">
       {items.map((item) => (
         <li key={item.url}>
-          <a href={item.url} rel="noopener">
-            <span className="title">{item.title}</span>
-            <span className="desc">{item.description}</span>
-            <span className="meta label">
+          <Item render={<a href={item.url} rel="noopener" />}>
+            <ItemContent>
+              <ItemTitle>{item.title}</ItemTitle>
+              <ItemDescription>{item.description}</ItemDescription>
+            </ItemContent>
+            <ItemActions className="label">
               {item.meta} <span className="arrow">↗</span>
-            </span>
-          </a>
+            </ItemActions>
+          </Item>
         </li>
       ))}
     </ul>

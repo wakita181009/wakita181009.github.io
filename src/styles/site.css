@@ -232,16 +232,6 @@ main section > h2 .num {
 }
 
 /* Experience */
-.role {
-  padding: 0 0 2.25rem;
-  margin: 0 0 2.25rem;
-  border-bottom: 1px solid var(--rule);
-}
-.role:last-child {
-  border-bottom: 0;
-  margin-bottom: 0;
-  padding-bottom: 0;
-}
 .role-head {
   display: flex;
   flex-wrap: wrap;
@@ -295,40 +285,6 @@ main section > h2 .num {
 }
 .list li {
   border-bottom: 1px solid var(--rule);
-}
-.list a {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 0.25rem 1.5rem;
-  padding: 1.4rem 0.25rem;
-  text-decoration: none;
-  transition:
-    padding-left 250ms var(--ease),
-    background-color 200ms;
-}
-.list a:hover {
-  color: inherit;
-  background: var(--paper-raised);
-  padding-left: 1rem;
-}
-.list a:hover .title {
-  color: var(--brand);
-}
-.list .title {
-  font-size: 1.3rem;
-  font-weight: 500;
-  line-height: 1.3;
-  transition: color 150ms;
-}
-.list .desc {
-  grid-column: 1;
-  color: var(--ink-soft);
-}
-.list .meta {
-  grid-column: 2;
-  grid-row: 1 / span 2;
-  align-self: center;
-  text-align: right;
 }
 .list .arrow {
   display: inline-block;
@@ -421,14 +377,6 @@ footer {
   }
   .support-card {
     grid-template-columns: 1fr;
-  }
-  .list a {
-    grid-template-columns: 1fr;
-  }
-  .list .meta {
-    grid-column: 1;
-    grid-row: auto;
-    text-align: left;
   }
 }
 

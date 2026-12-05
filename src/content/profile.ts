@@ -142,17 +142,30 @@ export const WRITING: readonly LinkItem[] = [
   },
 ];
 
-export const SKILLS: readonly { label: string; value: string }[] = [
-  { label: "Languages", value: "TypeScript, Python, Kotlin, Rust, Go, Java, Haskell" },
+export const SKILLS: readonly { label: string; items: readonly string[] }[] = [
+  {
+    label: "Languages",
+    items: ["TypeScript", "Python", "Kotlin", "Rust", "Go", "Java", "Haskell"],
+  },
   {
     label: "Cloud",
-    value: "GCP (GKE, Cloud Run, Spanner, BigQuery, Pub/Sub), AWS, Kubernetes, Terraform",
+    items: [
+      "GCP",
+      "GKE",
+      "Cloud Run",
+      "Spanner",
+      "BigQuery",
+      "Pub/Sub",
+      "AWS",
+      "Kubernetes",
+      "Terraform",
+    ],
   },
-  { label: "APIs", value: "gRPC, GraphQL Federation, REST, event-driven messaging" },
-  { label: "AI", value: "Claude Agent SDK, MCP, LLM observability with OpenTelemetry" },
+  { label: "APIs", items: ["gRPC", "GraphQL Federation", "REST", "Event-driven messaging"] },
+  { label: "AI", items: ["Claude Agent SDK", "MCP", "LLM observability (OpenTelemetry)"] },
   {
     label: "Architecture",
-    value: "Clean Architecture, DDD, functional programming (Arrow-kt), CQRS",
+    items: ["Clean Architecture", "DDD", "Functional programming (Arrow-kt)", "CQRS"],
   },
 ];
 

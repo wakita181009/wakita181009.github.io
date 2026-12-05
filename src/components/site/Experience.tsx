@@ -1,3 +1,5 @@
+import { Fragment } from "react";
+import { Separator } from "@/components/ui/separator";
 import { ROLES, type Position, type Role } from "@/content/profile";
 import { Section } from "./Section";
 
@@ -46,8 +48,11 @@ export function Experience() {
   return (
     <Section id="experience" headingId="exp-heading" number="02" title="Experience">
       <div>
-        {ROLES.map((role) => (
-          <RoleBlock key={role.company} role={role} />
+        {ROLES.map((role, index) => (
+          <Fragment key={role.company}>
+            {index > 0 && <Separator className="my-9" />}
+            <RoleBlock role={role} />
+          </Fragment>
         ))}
       </div>
     </Section>
