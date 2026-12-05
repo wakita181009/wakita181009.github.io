@@ -8,6 +8,11 @@ const NAV = [
   { href: "#support", label: "Support" },
 ] as const;
 
+function themeLabel(theme: "light" | "dark" | null) {
+  if (theme === null) return "theme";
+  return theme === "dark" ? "☾ dark" : "☀ light";
+}
+
 export function TopBar() {
   const { theme, toggle } = useTheme();
 
@@ -22,10 +27,10 @@ export function TopBar() {
             {item.label}
           </a>
         ))}
-        {/* The label stays fixed and aria-pressed carries the state: a toggle whose
-            name flips with its state is announced inconsistently by screen readers. */}
-        <Toggle pressed={theme === "dark"} onPressedChange={toggle}>
-          <span aria-hidden="true">☾</span> dark mode
+        {/* The visible text follows the current theme, but the accessible name stays
+            fixed so screen readers announce one "Dark mode" toggle with aria-pressed. */}
+        <Toggle aria-label="Dark mode" pressed={theme === "dark"} onPressedChange={toggle}>
+          {themeLabel(theme)}
         </Toggle>
       </nav>
     </header>
