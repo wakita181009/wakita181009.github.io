@@ -1,4 +1,4 @@
-import { Button } from "@/components/ui/button";
+import { Toggle } from "@/components/ui/toggle";
 import { useTheme } from "@/hooks/useTheme";
 
 const NAV = [
@@ -10,7 +10,7 @@ const NAV = [
 
 function themeLabel(theme: "light" | "dark" | null) {
   if (theme === null) return "theme";
-  return theme === "dark" ? "☀ light" : "☾ dark";
+  return theme === "dark" ? "☾ dark" : "☀ light";
 }
 
 export function TopBar() {
@@ -27,9 +27,11 @@ export function TopBar() {
             {item.label}
           </a>
         ))}
-        <Button variant="pill" size="pill" aria-label="Toggle color theme" onClick={toggle}>
+        {/* The visible text follows the current theme, but the accessible name stays
+            fixed so screen readers announce one "Dark mode" toggle with aria-pressed. */}
+        <Toggle aria-label="Dark mode" pressed={theme === "dark"} onPressedChange={toggle}>
           {themeLabel(theme)}
-        </Button>
+        </Toggle>
       </nav>
     </header>
   );
