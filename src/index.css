@@ -1,0 +1,43 @@
+/*
+ * Tailwind's preflight is left out on purpose: the page's typography and spacing
+ * come from site.css, which relies on browser defaults (list markers, heading
+ * weights, paragraph margins) that preflight would reset.
+ */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "./styles/site.css" layer(base);
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme inline {
+  --font-serif: var(--serif);
+  --font-mono: var(--mono);
+  --ease-site: var(--ease);
+
+  --color-paper: var(--paper);
+  --color-paper-raised: var(--paper-raised);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-rule: var(--rule);
+  --color-brand: var(--brand);
+  --color-coffee: var(--coffee);
+  --color-coffee-ink: var(--coffee-ink);
+
+  --color-background: var(--paper);
+  --color-foreground: var(--ink);
+  --color-primary: var(--ink);
+  --color-primary-foreground: var(--paper);
+  --color-secondary: var(--paper-raised);
+  --color-secondary-foreground: var(--ink);
+  --color-muted: var(--paper-raised);
+  --color-muted-foreground: var(--ink-soft);
+  --color-accent: var(--paper-raised);
+  --color-accent-foreground: var(--ink);
+  --color-destructive: var(--brand);
+  --color-border: var(--rule);
+  --color-input: var(--rule);
+  --color-ring: var(--brand);
+}
