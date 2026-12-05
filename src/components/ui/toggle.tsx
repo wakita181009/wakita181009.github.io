@@ -7,8 +7,9 @@ const toggleVariants = cva(
   {
     variants: {
       variant: {
-        // Same resting look as the old pill button; the pressed state fills in so it reads as "on".
-        pill: "rounded-full border border-solid border-rule bg-transparent text-ink-soft [transition:color_150ms,border-color_150ms,background-color_150ms] hover:border-ink-soft hover:text-ink data-pressed:border-ink data-pressed:bg-ink data-pressed:text-paper",
+        // No pressed fill: in the dark theme --ink is the light color, so a filled
+        // "on" state would put a bright pill on a dark page. The label shows the state.
+        pill: "rounded-full border border-solid border-rule bg-transparent text-ink-soft [transition:color_150ms,border-color_150ms] hover:border-ink-soft hover:text-ink",
       },
       size: {
         pill: "px-[0.7rem] py-[0.25rem]",
